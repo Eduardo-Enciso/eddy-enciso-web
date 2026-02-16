@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eddy Enciso | Artista & Etnomusicólogo</title>
+    <meta name="description" content="Sitio oficial de Eddy Enciso. World Music, Etnomusicología, Shows y Recursos Académicos.">
+    
+    <!-- Tailwind CSS (Estilos Modernos) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Configuración de Fuentes y Colores -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap');
+        
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        /* Colores Personalizados */
+        .text-naranja { color: #E65A2E; }
+        .bg-naranja { background-color: #E65A2E; }
+        .border-naranja { border-color: #E65A2E; }
+        
+        .text-teal { color: #1F6C6C; }
+        .bg-teal { background-color: #1F6C6C; }
+        .hover-bg-teal:hover { background-color: #164f4f; }
+        
+        .text-amarillo { color: #F0B929; }
+        .bg-amarillo { background-color: #F0B929; }
+        .hover-text-amarillo:hover { color: #F0B929; }
+        
+        .bg-oscuro { background-color: #0F172A; }
+        .text-oscuro { color: #0F172A; }
+        
+        /* Animaciones */
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="bg-[#FDFBF7] text-slate-800 selection:bg-[#E65A2E] selection:text-white">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-2 group">
+                <!-- Asegúrate de tener logo.webp en una carpeta 'assets' -->
+                <img src="assets/logo.webp" alt="Eddy Enciso" class="h-10 w-auto object-contain brightness-0 invert drop-shadow-md group-hover:scale-105 transition-transform" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <span class="hidden text-xl font-black tracking-tighter text-white">EDDY ENCISO</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex space-x-8">
+                <a href="#home" class="text-white font-medium hover:text-[#F0B929] uppercase tracking-widest text-xs transition-colors">Inicio</a>
+                <a href="#musica" class="text-white font-medium hover:text-[#F0B929] uppercase tracking-widest text-xs transition-colors">Música</a>
+                <a href="#fechas" class="text-white font-medium hover:text-[#F0B929] uppercase tracking-widest text-xs transition-colors">Shows</a>
+                <a href="#bio" class="text-white font-medium hover:text-[#F0B929] uppercase tracking-widest text-xs transition-colors">Bio</a>
+                <a href="#investigacion" class="text-white font-medium hover:text-[#F0B929] uppercase tracking-widest text-xs transition-colors">Tienda</a>
+                <a href="#epk" class="text-white font-medium hover:text-[#F0B929] uppercase tracking-widest text-xs transition-colors">EPK / Booking</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="lg:hidden text-white">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-0 left-0 w-full h-screen bg-[#0F172A]/95 backdrop-blur-lg p-6 flex-col space-y-6 shadow-2xl z-50 pt-20">
+            <button id="close-menu" class="absolute top-6 right-4 text-white">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#home" class="mobile-link text-white text-2xl font-bold hover:text-[#E65A2E] border-b border-gray-700 pb-2">Inicio</a>
+            <a href="#musica" class="mobile-link text-white text-2xl font-bold hover:text-[#E65A2E] border-b border-gray-700 pb-2">Música</a>
+            <a href="#fechas" class="mobile-link text-white text-2xl font-bold hover:text-[#E65A2E] border-b border-gray-700 pb-2">Shows</a>
+            <a href="#bio" class="mobile-link text-white text-2xl font-bold hover:text-[#E65A2E] border-b border-gray-700 pb-2">Biografía</a>
+            <a href="#investigacion" class="mobile-link text-white text-2xl font-bold hover:text-[#E65A2E] border-b border-gray-700 pb-2">Tienda & Investigación</a>
+            <a href="#epk" class="mobile-link text-white text-2xl font-bold hover:text-[#E65A2E] border-b border-gray-700 pb-2">EPK / Booking</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-oscuro pt-20 pb-10">
+        <!-- Background Blobs -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-30 pointer-events-none overflow-hidden">
+            <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-teal blur-3xl mix-blend-screen animate-pulse"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-naranja blur-3xl mix-blend-screen opacity-80"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center justify-center h-full">
+            <div class="mb-6 transform hover:scale-105 transition-transform duration-500 max-w-lg w-full fade-in-up">
+                <img src="assets/logo.webp" alt="Eddy Enciso World Music" class="w-full h-auto drop-shadow-2xl" onerror="this.style.display='none'; document.getElementById('hero-text-fallback').classList.remove('hidden')">
+                <div id="hero-text-fallback" class="hidden">
+                    <h1 class="text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#E65A2E] via-[#F0B929] to-[#1F6C6C]">EDDY ENCISO</h1>
+                </div>
+            </div>
+            
+            <h2 class="text-amarillo tracking-[0.3em] text-sm md:text-lg font-bold mb-6 uppercase border-y border-[#F0B929]/30 py-2 px-6 fade-in-up delay-100">
+                Artista & Etnomusicólogo
+            </h2>
+            
+            <p class="text-gray-300 text-lg md:text-2xl max-w-2xl mb-10 font-light leading-relaxed fade-in-up delay-200">
+                "Donde el <span class="text-white font-medium">currulao</span> se encuentra con la <span class="text-white font-medium">ciudad</span>."
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto px-6 fade-in-up delay-300">
+                <a href="#musica" class="bg-naranja text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#cf4e25] transition-all shadow-lg hover:shadow-[#E65A2E]/50 flex items-center justify-center gap-2 group">
+                    <i data-lucide="play" class="fill-current group-hover:scale-110 transition-transform"></i> Escuchar Música
+                </a>
+                <a href="#epk" class="bg-transparent border-2 border-teal text-teal hover:bg-teal hover:text-white px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-2">
+                    Booking & EPK
+                </a>
+            </div>
+
+            <div class="absolute bottom-6 animate-bounce text-gray-500">
+                <i data-lucide="chevron-down" class="w-8 h-8"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART LINKS (LINKTREE INTEGRADO) -->
+    <section class="py-12 bg-[#FDFBF7] relative -mt-8 rounded-t-[3rem] z-20 shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
+        <div class="max-w-md mx-auto px-6">
+            <h3 class="text-center text-gray-400 text-xs font-bold tracking-widest uppercase mb-6 flex items-center justify-center gap-2">
+                <span class="w-8 h-[1px] bg-gray-300"></span> Enlaces Destacados <span class="w-8 h-[1px] bg-gray-300"></span>
+            </h3>
+            <div class="grid gap-3">
+                <!-- Spotify -->
+                <a href="#" class="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md hover:border-teal transition-all group hover:-translate-y-1">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-[#1DB954] p-2 rounded-lg text-white"><i data-lucide="music" class="w-5 h-5"></i></div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-gray-800 text-sm group-hover:text-teal">Escuchar en Spotify</span>
+                            <span class="text-[10px] text-gray-500">Último lanzamiento disponible</span>
+                        </div>
+                    </div>
+                    <i data-lucide="external-link" class="text-gray-400 w-4 h-4"></i>
+                </a>
+                <!-- YouTube -->
+                <a href="#" class="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md hover:border-naranja transition-all group hover:-translate-y-1">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-[#FF0000] p-2 rounded-lg text-white"><i data-lucide="youtube" class="w-5 h-5"></i></div>
+                        <span class="font-bold text-gray-800 text-sm group-hover:text-naranja">Ver Video Oficial</span>
+                    </div>
+                    <i data-lucide="external-link" class="text-gray-400 w-4 h-4"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/573155473516" target="_blank" class="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md hover:border-[#25D366] transition-all group hover:-translate-y-1">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-[#25D366] p-2 rounded-lg text-white"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+                        <span class="font-bold text-gray-800 text-sm group-hover:text-[#25D366]">Contacto Directo WhatsApp</span>
+                    </div>
+                    <i data-lucide="external-link" class="text-gray-400 w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÚSICA -->
+    <section id="musica" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-12 border-b border-gray-100 pb-4">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black text-teal uppercase tracking-tight">Discografía</h2>
+                    <p class="text-naranja font-medium mt-2 flex items-center gap-2"><i data-lucide="mic-2" class="w-4 h-4"></i> World Music / Fusión / Folclor</p>
+                </div>
+                <a href="#" class="text-slate-500 hover:text-teal flex items-center gap-2 mt-4 md:mt-0 font-bold text-sm border px-4 py-2 rounded-full hover:bg-slate-50 transition-colors">
+                    SPOTIFY <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <!-- Album 1 -->
+                <div class="group relative cursor-pointer">
+                    <div class="aspect-square rounded-2xl bg-orange-500 overflow-hidden shadow-lg relative transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div class="absolute inset-0 flex items-center justify-center text-white/20 font-black text-6xl rotate-[-10deg]">RA</div>
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <button class="bg-amarillo text-oscuro p-4 rounded-full transform scale-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                <i data-lucide="play" class="fill-current w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-naranja transition-colors">Raíces del Mundo</h3>
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-wide mt-1">Single • 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Album 2 -->
+                <div class="group relative cursor-pointer">
+                    <div class="aspect-square rounded-2xl bg-teal overflow-hidden shadow-lg relative transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div class="absolute inset-0 flex items-center justify-center text-white/20 font-black text-6xl rotate-[-10deg]">EC</div>
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <button class="bg-amarillo text-oscuro p-4 rounded-full transform scale-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                <i data-lucide="play" class="fill-current w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-naranja transition-colors">Eco Urbano</h3>
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-wide mt-1">EP • 2023</p>
+                    </div>
+                </div>
+
+                <!-- Album 3 -->
+                <div class="group relative cursor-pointer">
+                    <div class="aspect-square rounded-2xl bg-yellow-500 overflow-hidden shadow-lg relative transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
+                        <div class="absolute inset-0 flex items-center justify-center text-white/20 font-black text-6xl rotate-[-10deg]">AN</div>
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <button class="bg-amarillo text-oscuro p-4 rounded-full transform scale-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                <i data-lucide="play" class="fill-current w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-xl font-bold text-slate-800 group-hover:text-naranja transition-colors">Ancestros</h3>
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-wide mt-1">Album • 2022</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOWS -->
+    <section id="fechas" class="py-20 bg-[#FDFBF7]">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-black text-naranja uppercase mb-4">Próximos Shows</h2>
+                <div class="w-20 h-1 bg-teal mx-auto"></div>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Event 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between hover:shadow-lg hover:border-amarillo transition-all group relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-teal group-hover:bg-amarillo transition-colors"></div>
+                    <div class="flex items-center gap-6 w-full md:w-auto mb-4 md:mb-0 pl-2">
+                        <div class="bg-oscuro text-white p-4 rounded-xl text-center min-w-[90px] group-hover:bg-naranja transition-colors">
+                            <span class="block text-xs font-bold uppercase tracking-wider opacity-70">OCT</span>
+                            <span class="block text-3xl font-black">15</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800">Festival de Jazz</h4>
+                            <div class="flex items-center text-slate-500 text-sm mt-1 mb-2">
+                                <i data-lucide="map-pin" class="w-3 h-3 mr-1"></i> Cali, CO
+                            </div>
+                            <span class="inline-block px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase rounded-md">Confirmado</span>
+                        </div>
+                    </div>
+                    <a href="#" class="w-full md:w-auto bg-teal text-white px-8 py-3 rounded-full font-bold text-sm text-center hover:bg-[#164f4f] transition-colors shadow-md hover:shadow-lg">ENTRADAS</a>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between hover:shadow-lg hover:border-amarillo transition-all group relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-teal group-hover:bg-amarillo transition-colors"></div>
+                    <div class="flex items-center gap-6 w-full md:w-auto mb-4 md:mb-0 pl-2">
+                        <div class="bg-oscuro text-white p-4 rounded-xl text-center min-w-[90px] group-hover:bg-naranja transition-colors">
+                            <span class="block text-xs font-bold uppercase tracking-wider opacity-70">NOV</span>
+                            <span class="block text-3xl font-black">22</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800">Teatro Municipal</h4>
+                            <div class="flex items-center text-slate-500 text-sm mt-1 mb-2">
+                                <i data-lucide="map-pin" class="w-3 h-3 mr-1"></i> Bogotá, CO
+                            </div>
+                            <span class="inline-block px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase rounded-md">Pocas Entradas</span>
+                        </div>
+                    </div>
+                    <a href="#" class="w-full md:w-auto bg-teal text-white px-8 py-3 rounded-full font-bold text-sm text-center hover:bg-[#164f4f] transition-colors shadow-md hover:shadow-lg">ENTRADAS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIOGRAFÍA -->
+    <section id="bio" class="py-20 bg-oscuro text-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                
+                <!-- Imagen -->
+                <div class="w-full md:w-1/3 relative">
+                    <div class="aspect-[3/4] bg-gray-800 rounded-2xl overflow-hidden shadow-2xl relative group">
+                        <div class="absolute inset-0 bg-gradient-to-t from-oscuro via-transparent to-transparent opacity-80 z-10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-700">
+                            <i data-lucide="user" class="w-20 h-20 text-gray-500"></i>
+                        </div>
+                        <div class="absolute bottom-6 left-6 right-6 z-20">
+                            <p class="text-amarillo font-black text-xl italic">"La música es el archivo vivo de nuestra historia."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido -->
+                <div class="w-full md:w-2/3">
+                    <h2 class="text-4xl font-black mb-8 text-white">SOBRE EDDY</h2>
+                    
+                    <!-- Pestañas JS -->
+                    <div class="flex space-x-6 border-b border-gray-700 mb-8">
+                        <button onclick="switchTab('artista')" id="tab-artista" class="pb-4 text-lg font-bold tracking-wide transition-colors text-naranja border-b-2 border-naranja">
+                            EL ARTISTA
+                        </button>
+                        <button onclick="switchTab('investigador')" id="tab-investigador" class="pb-4 text-lg font-bold tracking-wide transition-colors text-gray-500 hover:text-white">
+                            EL INVESTIGADOR
+                        </button>
+                    </div>
+
+                    <!-- Contenido Artista -->
+                    <div id="content-artista" class="fade-in-up">
+                        <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                            Eddy Enciso es una fuerza creativa que canaliza la potencia del Pacífico colombiano a través de un lente contemporáneo. Su propuesta escénica no es solo un concierto, es un ritual moderno donde la marimba de chonta dialoga con sintetizadores y beats urbanos.
+                        </p>
+                        <p class="text-gray-400 mb-6">
+                            Ha llevado su "World Music" a escenarios internacionales, conectando audiencias diversas a través del lenguaje universal del ritmo.
+                        </p>
+                        <div class="flex gap-3 text-naranja">
+                            <span class="bg-[#E65A2E]/10 px-3 py-1 rounded-full text-xs font-bold border border-[#E65A2E]/20">Fusión</span>
+                            <span class="bg-[#E65A2E]/10 px-3 py-1 rounded-full text-xs font-bold border border-[#E65A2E]/20">Folclor</span>
+                            <span class="bg-[#E65A2E]/10 px-3 py-1 rounded-full text-xs font-bold border border-[#E65A2E]/20">Electrónica</span>
+                        </div>
+                    </div>
+
+                    <!-- Contenido Investigador -->
+                    <div id="content-investigador" class="hidden fade-in-up">
+                        <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                            Como Etnomusicólogo, Eddy dedica su vida a la preservación y documentación de las tradiciones orales del litoral. Su trabajo académico trasciende el papel, convirtiéndose en herramientas pedagógicas y librerías sonoras que democratizan el acceso a estos saberes.
+                        </p>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-2"><div class="w-2 h-2 bg-teal rounded-full"></div> Investigador de ritmos afro-diaspóricos.</li>
+                            <li class="flex items-center gap-2"><div class="w-2 h-2 bg-teal rounded-full"></div> Creador de metodologías pedagógicas musicales.</li>
+                            <li class="flex items-center gap-2"><div class="w-2 h-2 bg-teal rounded-full"></div> Conferencista sobre patrimonio inmaterial.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIENDA / INVESTIGACIÓN -->
+    <section id="investigacion" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-teal mb-4 uppercase">Tienda & Recursos</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">
+                    Herramientas profesionales para músicos, productores e investigadores.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-xl transition-all hover:border-gray-200 flex flex-col h-full group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 rounded-bl-full bg-teal opacity-10 transition-transform group-hover:scale-150"></div>
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white mb-6 bg-teal shadow-md z-10">
+                        <i data-lucide="headphones" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-grow z-10">
+                        <span class="text-teal text-xs font-bold tracking-widest uppercase mb-2 block">Librería de Audio</span>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">Percusión del Pacífico Vol. 1</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">Pack de 150 One-Shots y 50 Loops grabados en alta fidelidad.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between z-10">
+                        <span class="font-bold text-xl text-slate-800">$25.00 USD</span>
+                        <button class="flex items-center gap-2 bg-oscuro text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-naranja transition-colors">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-xl transition-all hover:border-gray-200 flex flex-col h-full group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 rounded-bl-full bg-naranja opacity-10 transition-transform group-hover:scale-150"></div>
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white mb-6 bg-naranja shadow-md z-10">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-grow z-10">
+                        <span class="text-naranja text-xs font-bold tracking-widest uppercase mb-2 block">Libro Digital</span>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">Etnografía del Currulao</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">Investigación profunda sobre las raíces rítmicas.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between z-10">
+                        <span class="font-bold text-xl text-slate-800">$15.00 USD</span>
+                        <button class="flex items-center gap-2 bg-oscuro text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-naranja transition-colors">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6 hover:shadow-xl transition-all hover:border-gray-200 flex flex-col h-full group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 rounded-bl-full bg-amarillo opacity-10 transition-transform group-hover:scale-150"></div>
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white mb-6 bg-amarillo shadow-md z-10">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-grow z-10">
+                        <span class="text-amarillo text-xs font-bold tracking-widest uppercase mb-2 block">Masterclass</span>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">Método Marimba de Chonta</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">Video curso + PDF guía paso a paso.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between z-10">
+                        <span class="font-bold text-xl text-slate-800">$30.00 USD</span>
+                        <button class="flex items-center gap-2 bg-oscuro text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-naranja transition-colors">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center gap-2 text-teal font-bold hover:underline">
+                    Ver catálogo completo <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EPK & BOOKING -->
+    <section id="epk" class="py-20 bg-amarillo relative">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-white rounded-[3rem] p-8 md:p-16 shadow-2xl relative overflow-hidden">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Recursos EPK -->
+                    <div>
+                        <h3 class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-2">Zona de Promotores</h3>
+                        <h2 class="text-4xl font-black text-oscuro mb-8">PRESS KIT (EPK)</h2>
+                        <p class="text-gray-600 mb-8">
+                            Todo el material necesario para la promoción, producción técnica y logística de los shows.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-teal hover:text-white transition-all group border border-gray-100">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="layers" class="w-5 h-5 text-gray-400 group-hover:text-white"></i>
+                                    <div class="text-left">
+                                        <span class="block font-bold text-sm">Tech Rider</span>
+                                        <span class="block text-xs text-gray-500 group-hover:text-gray-200">PDF • 2.5 MB</span>
+                                    </div>
+                                </div>
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                            </button>
+
+                            <button class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-naranja hover:text-white transition-all group border border-gray-100">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="camera" class="w-5 h-5 text-gray-400 group-hover:text-white"></i>
+                                    <div class="text-left">
+                                        <span class="block font-bold text-sm">Fotos Hi-Res</span>
+                                        <span class="block text-xs text-gray-500 group-hover:text-gray-200">ZIP • 150 MB</span>
+                                    </div>
+                                </div>
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contacto Directo -->
+                    <div class="bg-oscuro text-white p-8 rounded-3xl flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-6 text-amarillo">Contrataciones</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-white/10 p-3 rounded-full"><i data-lucide="mail" class="text-naranja w-6 h-6"></i></div>
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase font-bold">Booking Internacional</p>
+                                    <a href="mailto:booking@eddyenciso.com" class="text-xl font-bold hover:text-amarillo transition-colors">booking@eddyenciso.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="bg-white/10 p-3 rounded-full"><i data-lucide="smartphone" class="text-teal w-6 h-6"></i></div>
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase font-bold">Móvil / WhatsApp</p>
+                                    <a href="https://wa.me/573155473516" class="text-xl font-bold hover:text-amarillo transition-colors">+57 315 547 3516</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-oscuro text-white py-12 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="text-2xl font-black text-amarillo">EDDY ENCISO</span>
+                <p class="text-sm text-gray-500 mt-2">© 2026 Todos los derechos reservados.</p>
+            </div>
+            
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-naranja transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                <a href="#" class="text-gray-400 hover:text-[#1877F2] transition-colors"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                <a href="#" class="text-gray-400 hover:text-[#FF0000] transition-colors"><i data-lucide="youtube" class="w-6 h-6"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS (Lógica del Sitio) -->
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Lógica del Menú Móvil
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-teal', 'shadow-xl', 'py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('bg-teal', 'shadow-xl', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Tabs de Biografía
+        function switchTab(tab) {
+            const btnArtista = document.getElementById('tab-artista');
+            const btnInvestigador = document.getElementById('tab-investigador');
+            const contentArtista = document.getElementById('content-artista');
+            const contentInvestigador = document.getElementById('content-investigador');
+
+            if (tab === 'artista') {
+                // Estilos Botones
+                btnArtista.classList.add('text-naranja', 'border-b-2', 'border-naranja');
+                btnArtista.classList.remove('text-gray-500');
+                btnInvestigador.classList.remove('text-teal', 'border-b-2', 'border-teal');
+                btnInvestigador.classList.add('text-gray-500');
+                
+                // Contenido
+                contentArtista.classList.remove('hidden');
+                contentInvestigador.classList.add('hidden');
+            } else {
+                // Estilos Botones
+                btnInvestigador.classList.add('text-teal', 'border-b-2', 'border-teal');
+                btnInvestigador.classList.remove('text-gray-500');
+                btnArtista.classList.remove('text-naranja', 'border-b-2', 'border-naranja');
+                btnArtista.classList.add('text-gray-500');
+
+                // Contenido
+                contentInvestigador.classList.remove('hidden');
+                contentArtista.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
